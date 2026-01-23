@@ -2,8 +2,8 @@
 
 Jarvis Wrapper React is a desktop assistant inspired by J.A.R.V.I.S. from Iron Man.
 
-It is built as an Electron app with a React + TypeScript front‑end and a Python backend.
-  
+It is built as an Electron app with a React + TypeScript front‑end and a [Python backend](https://github.com/itsisaac19/jarvis-server).
+
 The two processes communicate over WebSockets to deliver real‑time voice interaction, LLM responses, and high‑quality streaming text‑to‑speech.
 
 The goal of the project is to provide a **local, voice‑first AI assistant** that feels responsive, conversational, and a bit cinematic, while still being hackable and developer‑friendly.
@@ -150,7 +150,7 @@ jarvis-wrapper-react/
 └─ readme.md
 ```
 
-> The **Python backend** lives in a separate repository.
+> The **Python backend** lives in a [separate repository.](https://github.com/itsisaac19/jarvis-server)
 
 ---
 
