@@ -1,0 +1,8 @@
+jarvis_model.zip
+.env
+__pycache__/
+tests/
+.vscode/
+jarvis_model/
+node_modules/
+reference_wav/
