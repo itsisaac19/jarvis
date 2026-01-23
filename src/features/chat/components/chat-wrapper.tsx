@@ -11,7 +11,7 @@ import { Howl } from 'howler';
 import { animate, stagger, text } from 'animejs';
 
 const ChatWrapper = () => {
-    const { chatBlocks, isReady, progressBarValue } = useChatStore();
+    const { chatBlocks, isReady } = useChatStore();
     
     const audioChat = useAudioChat();
     const textToSpeech = useTextToSpeech();
@@ -84,9 +84,9 @@ const ChatWrapper = () => {
         <div className="header-section">
             <div className="header">Welcome, Isaac.</div>
             <div className="progress-bar-outer">
-                <progress className="progress-bar" value={progressBarValue} max="100"></progress>
+                <div className="progress-bar"></div>
                 <div className="progress-bar-info">
-                    <span className="current">{Math.round((progressBarValue / 100) * 10)}</span>
+                    <span className="current">0</span>
                     <span>s</span>
                     <span className="separator">/</span>
                     <span className="total">10</span>

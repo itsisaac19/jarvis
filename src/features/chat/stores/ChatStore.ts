@@ -1,4 +1,5 @@
 // ChatStore.ts
+import { animate } from 'animejs';
 import { create } from 'zustand';
 
 export interface Message {
@@ -14,10 +15,10 @@ interface ChatBlock {
 interface ChatState {
     chatBlocks: ChatBlock[];
     messages: Message[];
-    progressBarValue: number;
     isReady: boolean;
 
     addChatBlock: (userMessage: string, aiResponse: string) => ChatBlock;
+    removeChatBlock: (index: number) => void;
     getChatBlock: (last: boolean, index?: number) => ChatBlock | null;
     updateLastChatBlock: (userMessage?: string, aiResponse?: string) => void;
     addMessage: (role: "user" | "assistant", content: string) => Message[];
@@ -32,13 +33,22 @@ interface ChatState {
 export const useChatStore = create<ChatState>((set, get) => ({
     chatBlocks: [],
     messages: [],
-    progressBarValue: 0,
     isReady: true,
 
     addChatBlock: (userMessage, aiResponse) => {
         const newBlock = { transcript: userMessage, response: aiResponse };
         set(state => ({ chatBlocks: [...state.chatBlocks, newBlock] }));
         return newBlock; // Return the new block
+    },
+
+    removeChatBlock: (index: number) => {
+        set(state => {
+            const newChatBlocks = [...state.chatBlocks];
+            if (index >= 0 && index < newChatBlocks.length) {
+                newChatBlocks.splice(index, 1);
+            }
+            return { chatBlocks: newChatBlocks };
+        });
     },
 
     getChatBlock: (last: boolean, index?: number) => {
@@ -81,19 +91,31 @@ export const useChatStore = create<ChatState>((set, get) => ({
         return get().messages;
     },
 
-    setProgressBarValue: (value) => set({ progressBarValue: value }),
+    setProgressBarValue: (value) => {
+        animate('.progress-bar', { 
+            width: `${value}%`,
+            duration: 500,
+            easing: 'linear',
+        });
+        const currentSpan = document.querySelector('.progress-bar-info .current');
+        if (currentSpan) {
+            const currentSeconds = Math.round((value / 100) * 10);
+            currentSpan.textContent = currentSeconds.toString();
+        }
+    },
     animateProgressBar: (duration) => {
         // Animate the progress bar over the specified duration in milliseconds
-        const startTime = Date.now();
-        const animate = () => {
-            const elapsed = Date.now() - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            set({ progressBarValue: progress * 100 });
-            if (progress < 1) {
-                requestAnimationFrame(animate);
-            }
-        };
-        requestAnimationFrame(animate);
+        animate('.progress-bar', { 
+            width: '100%',
+            duration: duration,
+            onUpdate: (anim) => {
+                const currentSeconds = Math.round(anim.currentTime / 1000);
+                const currentSpan = document.querySelector('.progress-bar-info .current');
+                if (currentSpan) {
+                    currentSpan.textContent = `${currentSeconds}`;
+                }
+            },
+        })
     },
     
     setIsReady: (ready) => set({ isReady: ready }),

@@ -4,9 +4,6 @@ import { GridContainer } from "../../grid/components/grid-container";
 import { useHourlyData, useHourlyUnits, extractHourlyWeatherArray } from "../stores/WeatherStore";
 import dayjs from "dayjs";
 
-import { gsap } from "gsap";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
-gsap.registerPlugin(ScrollToPlugin);
 
 import { Howl } from 'howler';
 import { animate, utils, createScope } from "animejs";
@@ -52,10 +49,10 @@ export const HourlyWeather = (props: HourlyWeatherProps) => {
 
             container.scrollLeft = container.scrollWidth
 
-            gsap.to(container, { opacity: 1, duration: 0.5 }).delay(0.5); // Fade in the container
+            animate(container, { opacity: 1, duration: 500 }); // Fade in the container
             animate('.hourly-weather-grid-wrapper', { 
                 scrollLeft: 0, 
-                duration: 3000, 
+                duration: 2500, 
                 ease: 'inOut(3)',
                 delay: 1000
             });
@@ -85,9 +82,9 @@ export const HourlyWeather = (props: HourlyWeatherProps) => {
                 });
 
                 animate(item, {
-                    duration: 1500,
+                    duration: 1000,
                     transform: 'translateY(0px)',
-                    delay: (quadraticDelay) * 1000, // Convert to milliseconds
+                    delay: (quadraticDelay) * 650, // Convert to milliseconds
                     ease: 'out(1)',
                     onComplete: (self) => {
                         utils.cleanInlineStyles(self);

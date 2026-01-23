@@ -110,7 +110,6 @@ export function setupGmailService() {
 
     ipcMain.handle('fetch-gmail', async (event, query: string) => {
         try {
-            console.log('Fetching Gmail messages with query:', query);
             const auth = await authorize();
             const gmail = google.gmail({ version: 'v1', auth });
 
@@ -141,7 +140,7 @@ export function setupGmailService() {
             });
 
             const messageResponses = await Promise.all(messages);
-            console.log(messageResponses[0].data.payload.headers);
+            //console.log(messageResponses[0].data.payload.headers);
             // Extract only the serializable data
             const serializedMessages = messageResponses.map(response => ({
                 id: response.data.id,

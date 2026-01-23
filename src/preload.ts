@@ -1,10 +1,16 @@
-// src/preload.ts
 import { contextBridge, ipcRenderer } from 'electron';
+import { serviceRegistry } from './main/service-registry';
 
-// Expose protected methods that allow the renderer process to use
-// the ipcRenderer without exposing the entire object
-contextBridge.exposeInMainWorld('electronAPI', {
-    fetchNews: (searchTerm: string) => ipcRenderer.invoke('fetch-news', searchTerm),
-    fetchGmail: (searchTerm: string) => ipcRenderer.invoke('fetch-gmail', searchTerm),
-    fetchGmailAuth: () => ipcRenderer.invoke('fetch-gmail-auth'),
-});
+function createElectronAPI() {
+    const api: Record<string, any> = {};
+    
+    serviceRegistry.forEach(service => {
+        service.methods.forEach(method => {
+            api[method.name] = (...args: any[]) => ipcRenderer.invoke(method.channel, ...args);
+        });
+    });
+    
+    return api;
+}
+
+contextBridge.exposeInMainWorld('electronAPI', createElectronAPI());

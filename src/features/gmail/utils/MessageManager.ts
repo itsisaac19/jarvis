@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { SerializableGmailMessage } from "~/main/gmailService";
+import { SerializableGmailMessage } from "~/main/services/gmailService";
 
 export class MessageManager {
     // MessageManager implementation

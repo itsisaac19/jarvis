@@ -1,9 +1,8 @@
 // NewsStore.ts
 import { type Article } from 'google-news-scraper';
-import { getHardCodedNewsData } from './example-data';
 import { create } from 'zustand';
+import { dataCache } from '~/utils/cache';
 
-const useHardcodedData = false; // Set to false to disable caching
 
 interface NewsState {
     // State
@@ -28,12 +27,26 @@ export const useNewsStore = create<NewsState>((set, get) => ({
     fetchNews: async (searchTerm) => {
         set({ isLoading: true, error: null });
 
+        const cachedNews = dataCache.get('news');
+        if (cachedNews) {
+            set({
+                data: cachedNews as Article[],
+                isLoading: false,
+                lastUpdated: new Date(),
+                error: null
+            });
+            return;
+        }
+
         try {
             // Use the exposed electronAPI instead of direct ipcRenderer
-            const result = useHardcodedData ? getHardCodedNewsData() : await window.electronAPI.fetchNews(searchTerm);
+            const result = await window.electronAPI.fetchNews(searchTerm);
             
             if (result.success) {
-                console.log(`Fetched ${useHardcodedData ? 'cached' : ''} news data`, { response: result.data });
+                console.log(`%c[FRESH HIT] news data`, 'color: #3fa4de;' ,{ data: result.data });
+
+                dataCache.set('news', result.data);
+
                 set({
                     data: result.data,
                     isLoading: false,

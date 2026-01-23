@@ -8,9 +8,10 @@ import { GridPlaceholder } from './features/grid/components/grid-placeholder';
 import { WeatherWidget } from './features/weather/components/weather-widget';
 import { NewsWidget } from './features/news/components/news-widget';
 import { GmailWidget } from './features/gmail/components/gmail-widget';
+import { EditorWidget } from './features/editor/components/editor-widget';
 
 const App = () => {
-    
+
     return (
         <>
             <Startup />
@@ -25,14 +26,14 @@ const App = () => {
                 <GridItem area="mail">
                     <GmailWidget />
                 </GridItem>
-                <GridItem area="calendar">
-                    <GridPlaceholder />
-                </GridItem>
                 <GridItem area="news">
                     <NewsWidget />
                 </GridItem>
-                <GridItem area="settings">
+                <GridItem area="calendar">
                     <GridPlaceholder />
+                </GridItem>
+                <GridItem area="editor">
+                    <EditorWidget />
                 </GridItem>
             </GridContainer>
         </>

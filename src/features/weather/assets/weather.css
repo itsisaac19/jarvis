@@ -1,7 +1,17 @@
 .weather-widget {
     display: grid;
-    grid-template-rows: 1fr max-content;
+    grid-template-rows: max-content 1fr max-content;
 }
+.weather-widget .widget-label {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0.5em 1em 0.5em 1em;
+    border-bottom: #e2e2e2 1px solid;
+    color: #2f3031;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
 
 .loading-message {
     font-size: 14px;

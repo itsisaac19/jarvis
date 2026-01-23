@@ -1,10 +1,14 @@
 // WeatherStore.ts
 import { create } from 'zustand';
 import { OpenMeteoWeatherResponse } from '../types/open-meteo-types';
-import { getHardCodedWeatherData } from './example-data';
+import { dataCache } from '~/utils/cache';
 
-const OpenMeteoURL = `https://api.open-meteo.com/v1/forecast?latitude=45.0791&longitude=-93.1472&hourly=temperature_2m,precipitation_probability,apparent_temperature,relative_humidity_2m,uv_index,weather_code,precipitation,wind_speed_10m,wind_direction_10m,cloud_cover&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,is_day,showers,snowfall,weather_code,wind_speed_10m,wind_direction_10m,cloud_cover&timezone=auto&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch`;
-const useHardcodedData = true; // Set to false to disable caching
+const sanLuisObispo = {
+    latitude: 35.2828,
+    longitude: -120.6596
+}
+const OpenMeteoURL = `https://api.open-meteo.com/v1/forecast?latitude=${sanLuisObispo.latitude}&longitude=${sanLuisObispo.longitude}&hourly=temperature_2m,precipitation_probability,apparent_temperature,relative_humidity_2m,uv_index,weather_code,precipitation,wind_speed_10m,wind_direction_10m,cloud_cover&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,is_day,showers,snowfall,weather_code,wind_speed_10m,wind_direction_10m,cloud_cover&timezone=auto&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch`;
+
 
 interface WeatherState {
     // State
@@ -30,14 +34,27 @@ export const useWeatherStore = create<WeatherState>((set, get) => ({
     fetchWeather: async () => {
         set({ isLoading: true, error: null });
 
+        const cachedWeather = dataCache.get('weather');
+        if (cachedWeather) {
+            set({
+                data: cachedWeather as OpenMeteoWeatherResponse,
+                isLoading: false,
+                lastUpdated: new Date(),
+                error: null
+            });
+            return;
+        }
+
         try {
             const response = await fetch(OpenMeteoURL);
             if (!response.ok) {
                 throw new Error(`Failed to fetch weather data: ${response.status}`);
             }
 
-            const data = useHardcodedData ? getHardCodedWeatherData() : await response.json();
-            console.log(`Fetched ${useHardcodedData ? 'cached' : 'new'} weather data`, {data});
+            const data = await response.json();
+            console.log(`%c[FRESH HIT] weather data`, 'color: #3fa4de;' ,{ data});
+
+            dataCache.set('weather', data);
 
             set({
                 data,

@@ -12,10 +12,12 @@
     display: grid;
     position: relative;
     transform: translateY(30px);
+    background: #e4e4e4;
 }
 .progress-bar {
+    background-color: #3636363d;
     height: 30px;
-    width: auto;
+    width: 0%;
     margin: 0px;
     border: none;
 }

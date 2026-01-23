@@ -3,8 +3,9 @@
 import { create } from 'zustand';
 import { type gmail_v1 } from 'googleapis/build/src/apis/gmail/v1';
 import { type OAuth2Client } from 'google-auth-library/build/src';
-import { GmailAuthResponse, SerializableGmailMessage } from '../../../main/gmailService';
+import { GmailAuthResponse, SerializableGmailMessage } from '../../../main/services/gmailService';
 import { MessageManager } from '../utils/MessageManager';
+import { dataCache } from '~/utils/cache';
 
 const useHardcodedData = false; // Set to false to disable caching
 
@@ -47,13 +48,32 @@ export const useGmailStore = create<GmailState>((set, get) => ({
     fetchMail: async (searchTerm: string) => {
         set({ isLoading: true, error: null });
 
+        const cachedGmail = dataCache.get('gmail');
+        if (cachedGmail) {
+            const managedData = (cachedGmail as SerializableGmailMessage[]).map(msg => {
+                const manager = new MessageManager(msg);
+                return manager;
+            });
+
+            set({
+                data: managedData,
+                isLoading: false,
+                lastUpdated: new Date(),
+                error: null
+            });
+            return;
+        }
+
         try {
             // Use the exposed electronAPI instead of direct ipcRenderer
             const result = await window.electronAPI.fetchGmail(searchTerm);
             
             if (result.success) {
-                console.log(`Fetched ${useHardcodedData ? 'cached' : ''} mail data`, { response: result.data });
+                console.log(`%c[FRESH HIT] gmail data`, 'color: #3fa4de;' ,{ data: result.data });
                 const data = result.data as SerializableGmailMessage[];
+                
+                dataCache.set('gmail', data);
+
                 const managedData = data.map(msg => {
                     const manager = new MessageManager(msg);
                     return manager;

@@ -27,6 +27,7 @@ export const useAudioChat = (): AudioChat => {
         getMessages,
         addMessage,
         addChatBlock, 
+        removeChatBlock,
         getChatBlock,
         updateLastChatBlock, 
         setIsReady, 
@@ -78,7 +79,9 @@ export const useAudioChat = (): AudioChat => {
             console.group("Asking question...");
             setIsReady(false);
             const newBlock = addChatBlock("", ""); // Add a placeholder chat block and get the new block
-    
+            let isEmpty = true;
+
+
             let currentSocket = audioSocket;
             if (audioSocket.readyState !== WebSocket.OPEN) {
                 currentSocket = await reconnectAudioSocket();
@@ -113,6 +116,9 @@ export const useAudioChat = (): AudioChat => {
             const onstop = () => {
                 console.log("Recording stopped.");
                 finished = true;
+                if (isEmpty) {
+                    removeChatBlock(chatStore.chatBlocks.length - 1);
+                }
                 setProgressBarValue(0);
             }
     
@@ -132,6 +138,7 @@ export const useAudioChat = (): AudioChat => {
                 updateLastChatBlock(cleanedTranscript);
                 lastKnownTranscript = cleanedTranscript;
     
+                isEmpty = false;
                 /* if (finished && !data.is_final) {
                     console.warn("Data collection is finished, sending non-final transcript anyway.");
                     processFinalTranscript();

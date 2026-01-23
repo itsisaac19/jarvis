@@ -1,10 +1,19 @@
 .news-widget {
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: 1fr;
+    grid-template-rows: max-content 1fr;
 
     min-width: 0px;
     min-height: 0px;
+}
+.news-widget .widget-label {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0.7em 1em 0.5em 1em;
+    border-bottom: #e2e2e2 1px solid;
+    color: #2f3031;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
 }
 .news-grid {
     display: grid;
@@ -13,6 +22,7 @@
     background-color: #e2e2e2;
 
     overflow-y: auto;
+    opacity: 0;
 }
 .news-grid::-webkit-scrollbar {
     width: 0px;
