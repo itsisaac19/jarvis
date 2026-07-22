@@ -1,0 +1,25 @@
+[project]
+name = "jarvis-server"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "itsisaac19",email = "64609807+itsisaac19@users.noreply.github.com"}
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "quart (>=0.20.0,<0.21.0)",
+    "asyncio (>=3.4.3,<4.0.0)",
+    "dotenv (>=0.9.9,<0.10.0)",
+    "google-cloud-texttospeech (>=2.27.0,<3.0.0)",
+    "google-cloud-speech (>=2.33.0,<3.0.0)",
+    "hypercorn (>=0.17.3,<0.18.0)",
+    "openai (>=1.97.1,<2.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "api", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
