@@ -1,0 +1,26 @@
+.DS_Store
+.env
+.env.test
+*.log
+.vscode/
+
+# Node / Electron
+node_modules/
+.webpack/
+.vite/
+.cache/
+out/
+*.tsbuildinfo
+.eslintcache
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+jarvis_model/
+jarvis_model.zip
+reference_wav/
+
+# Google Local Authentication
+google/

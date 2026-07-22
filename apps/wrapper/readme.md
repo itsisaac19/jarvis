@@ -2,7 +2,7 @@
 
 Jarvis Wrapper React is a desktop assistant inspired by J.A.R.V.I.S. from Iron Man.
 
-It is built as an Electron app with a React + TypeScript front‑end and a [Python backend](https://github.com/itsisaac19/jarvis-server).
+It is built as an Electron app with a React + TypeScript front‑end and a [Python backend](../server) in this monorepo.
 
 The two processes communicate over WebSockets to deliver real‑time voice interaction, LLM responses, and high‑quality streaming text‑to‑speech.
 
@@ -81,7 +81,7 @@ At a high level, the system is composed of three main pieces:
      - Settings, debugging, and developer tools
    - Built with React 19, `zustand` for state, `gsap`/`animejs` for motion, and Radix UI primitives.
 
-3. **Python Backend (not in this repo snippet)**
+3. **Python Backend (`apps/server`)**
    - WebSocket server for:
      - Audio ingestion from Electron
      - Streaming transcription via Google Speech‑to‑Text
@@ -89,7 +89,7 @@ At a high level, the system is composed of three main pieces:
      - Streaming TTS with XttsV2
    - Exposes a structured API that the Electron client can consume in real time.
 
-The Electron app and Python backend communicate via JSON messages over WebSockets so that both sides can be developed and deployed independently.
+The Electron app and Python backend communicate via JSON messages over WebSockets.
 
 ---
 
@@ -131,16 +131,12 @@ The Electron app and Python backend communicate via JSON messages over WebSocket
 The exact structure may differ, but at a high level:
 
 ```text
-jarvis-wrapper-react/
+apps/wrapper/
 ├─ src/
 │  ├─ main/           # Electron main-process code (entry: index.ts)
-│  ├─ renderer/       # React application
-│  │  ├─ components/  # UI components, controls, widgets
-│  │  ├─ hooks/       # Custom React hooks (wake word, hotkeys, etc.)
-│  │  ├─ store/       # zustand stores (app state, session, settings)
-│  │  ├─ styles/      # SCSS / CSS
-│  │  └─ utils/       # Helpers, WebSocket client, etc.
-│  └─ ...             # Additional shared modules
+│  ├─ features/       # Chat, weather, news, gmail, grid, startup
+│  ├─ hooks/          # Wake word, WebSocket, etc.
+│  └─ ...
 ├─ public/            # Static assets
 ├─ snapshots/         # UI snapshots / screenshots of the app
 ├─ webpack.main.config.ts
@@ -150,7 +146,7 @@ jarvis-wrapper-react/
 └─ readme.md
 ```
 
-> The **Python backend** lives in a [separate repository.](https://github.com/itsisaac19/jarvis-server)
+> The **Python backend** lives alongside this app at [`apps/server`](../server).
 
 ---
 
